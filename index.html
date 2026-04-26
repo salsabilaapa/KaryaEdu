@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karya Edu — Sumber Belajar untuk Guru & Sekolah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FBF8F2;
+    --cream-dark: #F2EDE3;
+    --ink: #1A1209;
+    --ink-soft: #4A3F2F;
+    --ink-muted: #8C7B66;
+    --accent: #D4572A;
+    --accent-light: #F5EDE8;
+    --accent-dark: #A83F1C;
+    --teal: #2A7D6F;
+    --teal-light: #E5F2F0;
+    --gold: #C4922A;
+    --gold-light: #FDF4E3;
+    --border: rgba(26,18,9,0.12);
+    --border-strong: rgba(26,18,9,0.22);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(26,18,9,0.09);
+    --shadow-lg: 0 8px 40px rgba(26,18,9,0.13);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251,248,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--cream-dark); color: var(--ink); }
+  .nav-links .btn-nav {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 8px 20px;
+  }
+  .nav-links .btn-nav:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 5vw 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    letter-spacing: 0.3px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,87,42,0.3); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border-strong);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { background: var(--cream-dark); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .hero-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+    animation: floatIn 0.6s ease both;
+  }
+  .hero-card:hover { transform: translateY(-3px); }
+  .hero-card:nth-child(1) { animation-delay: 0.1s; }
+  .hero-card:nth-child(2) { animation-delay: 0.2s; margin-top: 24px; }
+  .hero-card:nth-child(3) { animation-delay: 0.3s; }
+  .hero-card:nth-child(4) { animation-delay: 0.4s; margin-top: 24px; }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hc-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .hc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .hc-sub { font-size: 11px; color: var(--ink-muted); }
+  .hc-badge {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+  }
+  .badge-free { background: var(--teal-light); color: var(--teal); }
+  .badge-paid { background: var(--gold-light); color: var(--gold); }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--ink);
+    padding: 20px 5vw;
+  }
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    display: block;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* KATALOG */
+  .section {
+    padding: 70px 5vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--accent); font-style: italic; }
+
+  /* FILTER */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--ink-soft);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* KARYA GRID */
+  .karya-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .karya-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.22s;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .karya-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .karya-thumb {
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .karya-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.06));
+  }
+  .karya-body {
+    padding: 18px 20px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .karya-cat {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .karya-title {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  .karya-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+  .karya-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .karya-price {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .karya-price.free { color: var(--teal); }
+  .btn-dl {
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-dl:hover { background: var(--accent); }
+  .btn-dl.paid { background: var(--accent); }
+  .btn-dl.paid:hover { background: var(--accent-dark); }
+
+  /* CARA BELI */
+  .how-section {
+    background: var(--ink);
+    padding: 70px 5vw;
+    color: white;
+  }
+  .how-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .how-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .how-subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.55);
+    font-size: 15px;
+    margin-bottom: 52px;
+  }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .how-step {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.12);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    line-height: 1;
+  }
+  .step-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+  .step-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .step-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* KATEGORI SECTION */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .cat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .cat-card:hover { border-color: var(--accent); background: var(--accent-light); }
+  .cat-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+  .cat-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .cat-count { font-size: 11px; color: var(--ink-muted); margin-top: 3px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--cream-dark);
+    border-top: 1px solid var(--border);
+    padding: 48px 5vw 32px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-brand .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .footer-brand .logo span { color: var(--accent); }
+  .footer-brand p { font-size: 13px; color: var(--ink-muted); line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; margin-bottom: 14px; color: var(--ink); }
+  .footer-col a { display: block; font-size: 13px; color: var(--ink-muted); text-decoration: none; margin-bottom: 8px; transition: color 0.15s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,18,9,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: var(--radius);
+    padding: 36px;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.2s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.6; }
+  .modal-price {
+    background: var(--accent-light);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .modal-price .label { font-size: 13px; color: var(--ink-soft); }
+  .modal-price .amount { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none; border: none;
+    font-size: 20px; cursor: pointer;
+    color: var(--ink-muted);
+    line-height: 1;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--cream-dark); }
+  .modal { position: relative; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: white;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 300px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 50px 5vw 40px; }
+    .hero-visual { display: grid; grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .nav-links { display: none; }
+  }
+
+  /* HIDDEN */
+  .karya-card.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Karya<span>Edu</span></a>
+  <ul class="nav-links">
+    <li><a href="#katalog">Katalog</a></li>
+    <li><a href="#kategori">Kategori</a></li>
+    <li><a href="#cara-beli">Cara Beli</a></li>
+    <li><a href="https://wa.me/628XXXXXXXXXX" class="btn-nav">Hubungi Kami</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">✦ Untuk Guru TK, SD & Operator Sekolah</div>
+    <h1>Karya <em>terbaik</em> untuk pendidikan Indonesia</h1>
+    <p>LKPD, lembar mewarnai, template surat, dan berbagai sumber belajar berkualitas. Gratis &amp; berbayar, siap pakai, mudah diunduh.</p>
+    <div class="hero-btns">
+      <a href="#katalog" class="btn-primary">Lihat Katalog →</a>
+      <a href="#cara-beli" class="btn-secondary">Cara Beli</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hc-icon" style="background:#E5F2F0;">📋</div>
+      <div class="hc-title">LKPD Tema Alam</div>
+      <div class="hc-sub">Kelas 1 SD</div>
+      <span class="hc-badge badge-free">Gratis</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon" style="background:#FDF4E3;">🎨</div>
+      <div class="hc-title">Lembar Mewarnai</div>
+      <div class="hc-sub">25 Halaman</div>
+      <span class="hc-badge badge-paid">Rp 25.000</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon" style="background:#F5EDE8;">📄</div>
+      <div class="hc-title">Template Surat Resmi</div>
+      <div class="hc-sub">10 Template</div>
+      <span class="hc-badge badge-free">Gratis</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon" style="background:#E5F2F0;">📊</div>
+      <div class="hc-title">Rapor TK Bundle</div>
+      <div class="hc-sub">Lengkap &amp; Editable</div>
+      <span class="hc-badge badge-paid">Rp 45.000</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Karya tersedia</span></div>
+    <div class="stat"><span class="stat-num">3.500+</span><span class="stat-label">Guru & operator pengguna</span></div>
+    <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Karya gratis</span></div>
+    <div class="stat"><span class="stat-num">⭐ 4.9</span><span class="stat-label">Rating kepuasan</span></div>
+  </div>
+</div>
+
+<!-- KATEGORI -->
+<div class="section" id="kategori">
+  <div class="section-header">
+    <h2 class="section-title">Jelajahi <span>Kategori</span></h2>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" href="#katalog" onclick="filterKarya('lkpd')">
+      <span class="cat-icon">📋</span>
+      <div class="cat-name">LKPD</div>
+      <div class="cat-count">Lembar Kerja Peserta Didik</div>
+    </a>
+    <a class="cat-card" href="#katalog" onclick="filterKarya('mewarnai')">
+      <span class="cat-icon">🎨</span>
+      <div class="cat-name">Lembar Mewarnai</div>
+      <div class="cat-count">Untuk TK & SD Kelas Awal</div>
+    </a>
+    <a class="cat-card" href="#katalog" onclick="filterKarya('surat')">
+      <span class="cat-icon">✉️</span>
+      <div class="cat-name">Template Surat</div>
+      <div class="cat-count">Surat resmi sekolah</div>
+    </a>
+    <a class="cat-card" href="#katalog" onclick="filterKarya('rapor')">
+      <span class="cat-icon">📊</span>
+      <div class="cat-name">Rapor & Penilaian</div>
+      <div class="cat-count">Format siap isi</div>
+    </a>
+    <a class="cat-card" href="#katalog" onclick="filterKarya('administrasi')">
+      <span class="cat-icon">🗂️</span>
+      <div class="cat-name">Administrasi</div>
+      <div class="cat-count">Data siswa, presensi, dll</div>
+    </a>
+    <a class="cat-card" href="#katalog" onclick="filterKarya('media')">
+      <span class="cat-icon">🖼️</span>
+      <div class="cat-name">Media Pembelajaran</div>
+      <div class="cat-count">Poster, flashcard, dll</div>
+    </a>
+  </div>
+</div>
+
+<!-- KATALOG -->
+<div class="section" id="katalog">
+  <div class="section-header">
+    <h2 class="section-title">Semua <span>Karya</span></h2>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterKarya('semua', this)">Semua</button>
+    <button class="filter-btn" onclick="filterKarya('lkpd', this)">LKPD</button>
+    <button class="filter-btn" onclick="filterKarya('mewarnai', this)">Mewarnai</button>
+    <button class="filter-btn" onclick="filterKarya('surat', this)">Surat</button>
+    <button class="filter-btn" onclick="filterKarya('rapor', this)">Rapor</button>
+    <button class="filter-btn" onclick="filterKarya('administrasi', this)">Administrasi</button>
+    <button class="filter-btn" onclick="filterKarya('media', this)">Media</button>
+    <button class="filter-btn" onclick="filterKarya('gratis', this)">🎁 Gratis</button>
+  </div>
+
+  <div class="karya-grid" id="karyaGrid">
+
+    <!-- Kartu 1 -->
+    <div class="karya-card" data-cat="lkpd" data-free="true">
+      <div class="karya-thumb" style="background:#E5F2F0;">📋</div>
+      <div class="karya-body">
+        <div class="karya-cat">LKPD · Kelas 1 SD</div>
+        <div class="karya-title">LKPD Tema Lingkungan Sekitarku</div>
+        <div class="karya-desc">Lembar kerja interaktif tema lingkungan untuk siswa kelas 1 SD, sesuai Kurikulum Merdeka.</div>
+        <div class="karya-footer">
+          <span class="karya-price free">Gratis</span>
+          <a href="https://drive.google.com/LINK-FILE-KAMU" class="btn-dl" target="_blank" download>⬇ Unduh</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 2 -->
+    <div class="karya-card" data-cat="mewarnai" data-free="false">
+      <div class="karya-thumb" style="background:#FDF4E3;">🎨</div>
+      <div class="karya-body">
+        <div class="karya-cat">Mewarnai · TK & SD</div>
+        <div class="karya-title">Lembar Mewarnai Hewan Lucu — 25 Halaman</div>
+        <div class="karya-desc">Koleksi 25 gambar hewan lucu dengan garis tebal, cocok untuk anak TK dan SD kelas awal.</div>
+        <div class="karya-footer">
+          <span class="karya-price">Rp 25.000</span>
+          <button class="btn-dl paid" onclick="bukaBeli('Lembar Mewarnai Hewan Lucu', 25000)">🛒 Beli</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 3 -->
+    <div class="karya-card" data-cat="surat" data-free="true">
+      <div class="karya-thumb" style="background:#F5EDE8;">✉️</div>
+      <div class="karya-body">
+        <div class="karya-cat">Template Surat · Sekolah</div>
+        <div class="karya-title">Template Surat Undangan Rapat Orang Tua</div>
+        <div class="karya-desc">Format surat undangan resmi yang rapi, tinggal ganti nama sekolah dan tanggal. Format Word.</div>
+        <div class="karya-footer">
+          <span class="karya-price free">Gratis</span>
+          <a href="https://drive.google.com/LINK-FILE-KAMU" class="btn-dl" target="_blank" download>⬇ Unduh</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 4 -->
+    <div class="karya-card" data-cat="rapor" data-free="false">
+      <div class="karya-thumb" style="background:#EDE8F5;">📊</div>
+      <div class="karya-body">
+        <div class="karya-cat">Rapor · TK</div>
+        <div class="karya-title">Bundle Rapor TK Kurikulum Merdeka</div>
+        <div class="karya-desc">Template rapor TK lengkap, editable Excel, sudah ada formula otomatis dan cover cantik.</div>
+        <div class="karya-footer">
+          <span class="karya-price">Rp 45.000</span>
+          <button class="btn-dl paid" onclick="bukaBeli('Bundle Rapor TK Kurikulum Merdeka', 45000)">🛒 Beli</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 5 -->
+    <div class="karya-card" data-cat="administrasi" data-free="false">
+      <div class="karya-thumb" style="background:#E8F0E5;">🗂️</div>
+      <div class="karya-body">
+        <div class="karya-cat">Administrasi · Operator</div>
+        <div class="karya-title">Buku Induk Siswa SD Format Excel</div>
+        <div class="karya-desc">Buku induk siswa SD lengkap format Excel dengan validasi data dan format cetak otomatis.</div>
+        <div class="karya-footer">
+          <span class="karya-price">Rp 35.000</span>
+          <button class="btn-dl paid" onclick="bukaBeli('Buku Induk Siswa SD Format Excel', 35000)">🛒 Beli</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 6 -->
+    <div class="karya-card" data-cat="media" data-free="true">
+      <div class="karya-thumb" style="background:#E5EEF2;">🖼️</div>
+      <div class="karya-body">
+        <div class="karya-cat">Media · Kelas 1–3 SD</div>
+        <div class="karya-title">Flashcard Huruf Alfabet A–Z</div>
+        <div class="karya-desc">Set 26 flashcard huruf besar dan kecil dengan gambar ilustrasi menarik, format PDF siap cetak.</div>
+        <div class="karya-footer">
+          <span class="karya-price free">Gratis</span>
+          <a href="https://drive.google.com/LINK-FILE-KAMU" class="btn-dl" target="_blank" download>⬇ Unduh</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 7 -->
+    <div class="karya-card" data-cat="lkpd" data-free="false">
+      <div class="karya-thumb" style="background:#F2EDE5;">📋</div>
+      <div class="karya-body">
+        <div class="karya-cat">LKPD · Kelas 2–3 SD</div>
+        <div class="karya-title">LKPD Matematika Bilangan 1–100</div>
+        <div class="karya-desc">Paket LKPD matematika lengkap 20 halaman, latihan bilangan, penjumlahan dan pengurangan.</div>
+        <div class="karya-footer">
+          <span class="karya-price">Rp 30.000</span>
+          <button class="btn-dl paid" onclick="bukaBeli('LKPD Matematika Bilangan 1–100', 30000)">🛒 Beli</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu 8 -->
+    <div class="karya-card" data-cat="surat administrasi" data-free="true">
+      <div class="karya-thumb" style="background:#F5EDE8;">📄</div>
+      <div class="karya-body">
+        <div class="karya-cat">Surat · Administrasi</div>
+        <div class="karya-title">10 Template Surat Resmi Sekolah</div>
+        <div class="karya-desc">Kumpulan 10 template surat dinas sekolah: izin, keterangan, rekomendasi, dan lainnya.</div>
+        <div class="karya-footer">
+          <span class="karya-price free">Gratis</span>
+          <a href="https://drive.google.com/LINK-FILE-KAMU" class="btn-dl" target="_blank" download>⬇ Unduh</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CARA BELI -->
+<div class="how-section" id="cara-beli">
+  <div class="how-inner">
+    <h2 class="how-title">Cara Mendapatkan Karya</h2>
+    <p class="how-subtitle">Mudah, cepat, dan aman</p>
+    <div class="how-steps">
+      <div class="how-step">
+        <span class="step-num">1</span>
+        <span class="step-icon">🔍</span>
+        <div class="step-title">Pilih karya</div>
+        <div class="step-desc">Cari dan temukan karya yang kamu butuhkan dari katalog kami</div>
+      </div>
+      <div class="how-step">
+        <span class="step-num">2</span>
+        <span class="step-icon">🛒</span>
+        <div class="step-title">Klik Beli / Unduh</div>
+        <div class="step-desc">Untuk gratis langsung unduh. Untuk berbayar klik tombol Beli</div>
+      </div>
+      <div class="how-step">
+        <span class="step-num">3</span>
+        <span class="step-icon">💳</span>
+        <div class="step-title">Bayar via Midtrans</div>
+        <div class="step-desc">Tersedia transfer bank, e-wallet (GoPay, OVO, DANA), QRIS, dan lainnya</div>
+      </div>
+      <div class="how-step">
+        <span class="step-num">4</span>
+        <span class="step-icon">📥</span>
+        <div class="step-title">File dikirim otomatis</div>
+        <div class="step-desc">Setelah pembayaran, link download dikirim ke WhatsApp atau email kamu</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Karya<span>Edu</span></span>
+      <p>Menyediakan sumber belajar berkualitas untuk guru TK, SD, dan operator sekolah di seluruh Indonesia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Katalog</h4>
+      <a href="#" onclick="filterKarya('lkpd')">LKPD</a>
+      <a href="#" onclick="filterKarya('mewarnai')">Lembar Mewarnai</a>
+      <a href="#" onclick="filterKarya('surat')">Template Surat</a>
+      <a href="#" onclick="filterKarya('rapor')">Rapor</a>
+      <a href="#" onclick="filterKarya('administrasi')">Administrasi</a>
+    </div>
+    <div class="footer-col">
+      <h4>Bantuan</h4>
+      <a href="https://wa.me/628XXXXXXXXXX">WhatsApp</a>
+      <a href="mailto:email@kamu.com">Email</a>
+      <a href="#cara-beli">Cara Beli</a>
+      <a href="#">Kebijakan Privasi</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 KaryaEdu. Hak cipta dilindungi.</span>
+    <span>Dibuat dengan ❤️ untuk pendidikan Indonesia</span>
+  </div>
+</footer>
+
+<!-- MODAL BELI -->
+<div class="modal-overlay" id="modalBeli">
+  <div class="modal">
+    <button class="modal-close" onclick="tutupModal()">✕</button>
+    <h3 id="modalJudul">Judul Karya</h3>
+    <p>Kamu akan melakukan pembelian karya ini. Pembayaran diproses secara aman melalui Midtrans.</p>
+    <div class="modal-price">
+      <span class="label">Total pembayaran</span>
+      <span class="amount" id="modalHarga">Rp 0</span>
+    </div>
+    <button class="btn-primary" style="width:100%;text-align:center;border-radius:10px;" onclick="prosesBayar()">
+      Bayar Sekarang →
+    </button>
+    <p style="font-size:12px;color:#8C7B66;text-align:center;margin-top:12px;margin-bottom:0;">
+      Setelah bayar, file dikirim ke WhatsApp / email kamu
+    </p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // =====================
+  // FILTER KARYA
+  // =====================
+  function filterKarya(cat, btnEl) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    document.querySelectorAll('.karya-card').forEach(card => {
+      const cardCat = card.dataset.cat || '';
+      const isFree = card.dataset.free === 'true';
+
+      if (cat === 'semua') {
+        card.classList.remove('hidden');
+      } else if (cat === 'gratis') {
+        card.classList.toggle('hidden', !isFree);
+      } else {
+        card.classList.toggle('hidden', !cardCat.includes(cat));
+      }
+    });
+
+    document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // =====================
+  // MODAL BELI
+  // =====================
+  let hargaAktif = 0;
+  let judulAktif = '';
+
+  function bukaBeli(judul, harga) {
+    judulAktif = judul;
+    hargaAktif = harga;
+    document.getElementById('modalJudul').textContent = judul;
+    document.getElementById('modalHarga').textContent = 'Rp ' + harga.toLocaleString('id-ID');
+    document.getElementById('modalBeli').classList.add('open');
+  }
+
+  function tutupModal() {
+    document.getElementById('modalBeli').classList.remove('open');
+  }
+
+  document.getElementById('modalBeli').addEventListener('click', function(e) {
+    if (e.target === this) tutupModal();
+  });
+
+  // =====================
+  // PROSES BAYAR (MIDTRANS)
+  // =====================
+  async function prosesBayar() {
+    // ============================================================
+    // TODO: Ganti dengan Client Key Midtrans kamu
+    // Tambahkan juga Snap.js di bagian head:
+    // <script src="https://app.midtrans.com/snap/snap.js" data-client-key="YOUR_CLIENT_KEY"><\/script>
+    //
+    // Untuk mendapatkan snap_token, kamu perlu backend sederhana
+    // atau bisa gunakan Google Apps Script sebagai backend gratis.
+    // Panduan lengkap ada di README yang disertakan.
+    // ============================================================
+
+    tutupModal();
+    tampilToast('🔄 Menghubungi payment gateway...');
+
+    // SIMULASI — hapus ini dan ganti dengan pemanggilan snap.pay() sungguhan
+    setTimeout(() => {
+      tampilToast('✅ Halaman pembayaran akan terbuka!');
+    }, 1500);
+
+    // Contoh pemanggilan Midtrans Snap yang sesungguhnya:
+    // const snapToken = await getSnapToken(judulAktif, hargaAktif);
+    // window.snap.pay(snapToken, {
+    //   onSuccess: (result) => { tampilToast('✅ Pembayaran berhasil! Cek WhatsApp kamu.'); },
+    //   onPending: (result) => { tampilToast('⏳ Pembayaran pending, segera selesaikan.'); },
+    //   onError: (result) => { tampilToast('❌ Pembayaran gagal, coba lagi.'); },
+    // });
+  }
+
+  // =====================
+  // TOAST NOTIFIKASI
+  // =====================
+  function tampilToast(pesan) {
+    const el = document.getElementById('toast');
+    el.textContent = pesan;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3500);
+  }
+
+  // =====================
+  // SMOOTH SCROLL
+  // =====================
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
